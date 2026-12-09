@@ -41,8 +41,8 @@ function hs70(args...)
     0.00189
   ]
 
-  @NLexpression(nls, b, x[3] + (1 - x[3]) * x[4])
-  @NLexpression(
+  @expression(nls, b, x[3] + (1 - x[3]) * x[4])
+  @expression(
     nls,
     ycal[i = 1:19],
     (1 + 1 / (12 * x[2])) *
@@ -58,8 +58,8 @@ function hs70(args...)
     exp(x[1] - b * c[i] * x[1] / (7.658 * x[4]))
   )
 
-  @NLexpression(nls, F[i = 1:19], ycal[i] - yobs[i])
-  @NLconstraint(nls, b ≥ 0)
+  @expression(nls, F[i = 1:19], ycal[i] - yobs[i])
+  @constraint(nls, b ≥ 0)
 
   return MathOptNLSModel(nls, F, name = "hs70")
 end

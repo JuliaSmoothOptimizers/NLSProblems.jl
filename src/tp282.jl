@@ -19,7 +19,7 @@ function tp282(args...)
 
   @expression(nls, FA, x[1] - 1)
   @expression(nls, FB, x[10] - 1)
-  @NLexpression(nls, FC[i = 1:9], sqrt(100 - 10 * i) * (x[i]^2 - x[i + 1]))
+  @expression(nls, FC[i = 1:9], sqrt(100 - 10 * i) * (x[i]^2 - x[i + 1]))
 
   return MathOptNLSModel(nls, [FA; FB; FC], name = "tp282")
 end

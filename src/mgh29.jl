@@ -15,7 +15,7 @@ function mgh29(n::Int = 10)
   t = (1:n) * h
   model = Model()
   @variable(model, x[i = 1:n], start = t[i] * (t[i] - 1))
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:n],
     x[i] +

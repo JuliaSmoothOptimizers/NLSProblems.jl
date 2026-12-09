@@ -37,7 +37,7 @@ function tp334(args...)
     4.39
   ]
 
-  @NLexpression(nls, F[i = 1:15], y[i] - (x[1] + u[i] / (x[2] * v[i] + x[3] * w[i])))
+  @expression(nls, F[i = 1:15], y[i] - (x[1] + u[i] / (x[2] * v[i] + x[3] * w[i])))
 
   return MathOptNLSModel(nls, F, name = "tp334")
 end

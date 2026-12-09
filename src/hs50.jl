@@ -18,7 +18,7 @@ function hs50(args...)
   set_start_value.(x, [35.0; -31.0; 11.0; 5.0; -5.0])
   @expression(model, F1, x[1] - x[2])
   @expression(model, F2, x[2] - x[3])
-  @NLexpression(model, F3, (x[3] - x[4])^2)
+  @expression(model, F3, (x[3] - x[4])^2)
   @expression(model, F4, x[4] - x[5])
   @constraint(model, [i = 1:3], x[i] + 2 * x[i + 1] + 3 * x[i + 2] == 6)
 

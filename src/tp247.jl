@@ -20,10 +20,10 @@ function tp247(args...)
   @variable(nls, lvar[i] ≤ x[i = 1:3] ≤ uvar[i], start = x0[i])
 
   u_aux(t) = (t > 0 ? 0.0 : 0.5)
-  JuMP.register(nls, :u_aux, 1, u_aux, autodiff = true)
+  @operator(nls, op_u_aux, 1, u_aux)
 
-  @NLexpression(nls, F1, 10 * (x[3] - 10 * (u_aux(x[1]) + atan(x[2] / x[1]) / (2π))))
-  @NLexpression(nls, F2, sqrt(x[1]^2 + x[2]^2) - 1)
+  @expression(nls, F1, 10 * (x[3] - 10 * (op_u_aux(x[1]) + atan(x[2] / x[1]) / (2π))))
+  @expression(nls, F2, sqrt(x[1]^2 + x[2]^2) - 1)
   @expression(nls, F3, 1 * x[3])
 
   return MathOptNLSModel(nls, [F1; F2; F3], name = "tp247")

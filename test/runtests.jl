@@ -1,5 +1,14 @@
 using NLPModels, NLSProblems, Test, Printf, LinearAlgebra
 
+@testset "Quadratic residuals" begin
+  nls = mgh13()
+  x = nls.meta.x0
+  expected = [-7.0, -sqrt(5), 1.0, 4 * sqrt(2)]
+  @test residual(nls, x) ≈ expected
+  @test jac_residual(nls, x)[3, :] ≈ [0.0, -2.0, 4.0, 0.0]
+  @test obj(nls, x) ≈ dot(expected, expected) / 2
+end
+
 @printf(
   "%-15s  %4s  %4s  %4s  %10s  %10s  %10s\n",
   "Problem",

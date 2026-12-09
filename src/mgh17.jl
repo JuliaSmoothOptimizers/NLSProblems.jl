@@ -50,7 +50,7 @@ function mgh17(args...)
   model = Model()
   @variable(model, x[1:5])
   set_start_value.(x, [0.5; 1.5; -1.0; 0.01; 0.02])
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:33],
     y[i] - (x[1] + x[2] * exp(-t[i] * x[4]) + x[3] * exp(-t[i] * x[5]))

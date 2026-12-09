@@ -16,8 +16,8 @@ function tp312(args...)
   nls = Model()
   @variable(nls, x[i = 1:2], start = 1)
 
-  @NLexpression(nls, F1, x[1]^2 + 12 * x[2] - 1)
-  @NLexpression(nls, F2, 49 * x[1]^2 + 49 * x[2]^2 + 84 * x[1] + 2324 * x[2] - 681)
+  @expression(nls, F1, x[1]^2 + 12 * x[2] - 1)
+  @expression(nls, F2, 49 * x[1]^2 + 49 * x[2]^2 + 84 * x[1] + 2324 * x[2] - 681)
 
   return MathOptNLSModel(nls, [F1; F2], name = "tp312")
 end

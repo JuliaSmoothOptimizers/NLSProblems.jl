@@ -15,7 +15,12 @@ jobs:
         with:
           version: '1'
       - name: Install dependencies
-        run: julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+        shell: julia --project=docs {0}
+        run: |
+          import Pkg
+          Pkg.develop(path = pwd())
+          Pkg.add(name = "NLPModelsJuMP", rev = "main")
+          Pkg.instantiate()
       - name: Build and deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

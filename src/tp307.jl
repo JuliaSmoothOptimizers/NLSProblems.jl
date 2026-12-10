@@ -18,7 +18,7 @@ function tp307(args...)
   @variable(nls, x[i = 1:2] ≥ 0, start = x0[i])
 
   y = [2 + 2 * i for i = 1:10]
-  @NLexpression(nls, F[i = 1:10], y[i] - exp(i * x[1]) - exp(i * x[2]))
+  @expression(nls, F[i = 1:10], y[i] - exp(i * x[1]) - exp(i * x[2]))
 
   return MathOptNLSModel(nls, F, name = "tp307")
 end

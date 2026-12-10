@@ -17,7 +17,7 @@ function tp213(args...)
   x0 = [3; 1]
   @variable(nls, x[i = 1:2], start = x0[i])
 
-  @NLexpression(nls, F, (10 * (x[1] - x[2])^2 + (x[1] - 1)^2)^2)
+  @expression(nls, F, (10 * (x[1] - x[2])^2 + (x[1] - 1)^2)^2)
 
   return MathOptNLSModel(nls, [F], name = "tp213")
 end

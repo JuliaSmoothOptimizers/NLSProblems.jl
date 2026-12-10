@@ -20,7 +20,7 @@ function tp272(args...)
   t = [0.1 * i for i = 1:13]
   y = exp.(-t) - 5 * exp.(-10 * t) + 3 * exp.(-4 * t)
 
-  @NLexpression(
+  @expression(
     nls,
     F[i = 1:13],
     x[4] * exp(-x[1] * t[i]) - x[5] * exp(-x[2] * t[i]) + x[6] * exp(-x[3] * t[i]) - y[i]

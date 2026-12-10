@@ -19,8 +19,8 @@ function tp288(args...)
 
   @expression(nls, FA[i = 1:5], x[i] + 10 * x[i + 5])
   @expression(nls, FB[i = 1:5], sqrt(5) * (x[i + 10] - x[i + 15]))
-  @NLexpression(nls, FC[i = 1:5], (x[i + 5] - 2 * x[i + 10])^2)
-  @NLexpression(nls, FD[i = 1:5], sqrt(10) * (x[i] - x[i + 15])^2)
+  @expression(nls, FC[i = 1:5], (x[i + 5] - 2 * x[i + 10])^2)
+  @expression(nls, FD[i = 1:5], sqrt(10) * (x[i] - x[i + 15])^2)
 
   return MathOptNLSModel(nls, [FA; FB; FC; FD], name = "tp288")
 end

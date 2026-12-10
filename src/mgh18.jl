@@ -21,7 +21,7 @@ function mgh18(args...; m::Int = 13)
   model = Model()
   @variable(model, x[1:6])
   set_start_value.(x, [1.0; 2.0; 1.0; 1.0; 1.0; 1.0])
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:m],
     x[3] * exp(-t[i] * x[1]) - x[4] * exp(-t[i] * x[2]) + x[6] * exp(-t[i] * x[5]) - y[i]

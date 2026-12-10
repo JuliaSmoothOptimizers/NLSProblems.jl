@@ -17,7 +17,7 @@ function tp294(n::Int = 6; version::String = "tp294")
   x0 = [(n ≤ 16 && i % 2 == 0) ? 1.0 : -1.2 for i = 1:n]
   @variable(nls, x[i = 1:n], start = x0[i])
 
-  @NLexpression(nls, FA[k = 1:(n - 1)], 10 * (x[k + 1] - x[k]^2))
+  @expression(nls, FA[k = 1:(n - 1)], 10 * (x[k + 1] - x[k]^2))
   @expression(nls, FB[k = 1:(n - 1)], 1 - x[k])
 
   return MathOptNLSModel(nls, [FA; FB], name = version)

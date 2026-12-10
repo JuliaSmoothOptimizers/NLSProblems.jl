@@ -25,8 +25,8 @@ function mgh22(n::Int = 20)
   N = div(n, 4)
   @expression(model, F1[i = 1:N], x[4i - 3] + 10 * x[4i - 2])
   @expression(model, F2[i = 1:N], sqrt(5) * (x[4i - 1] - x[4i]))
-  @NLexpression(model, F3[i = 1:N], (x[4i - 2] - 2 * x[4i - 1]^2))
-  @NLexpression(model, F4[i = 1:N], sqrt(10) * (x[4i - 3] - x[4i])^2)
+  @expression(model, F3[i = 1:N], (x[4i - 2] - 2 * x[4i - 1]^2))
+  @expression(model, F4[i = 1:N], sqrt(10) * (x[4i - 3] - x[4i])^2)
 
   return MathOptNLSModel(model, [F1; F2; F3; F4], name = "mgh22")
 end

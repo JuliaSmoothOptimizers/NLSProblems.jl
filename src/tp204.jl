@@ -30,7 +30,7 @@ function tp204(args...)
   ]
 
   # F = A + Hx + ½(xᵀBx)D
-  @NLexpression(
+  @expression(
     nls,
     F[k = 1:3],
     A[k] +

@@ -16,7 +16,7 @@ function tp290(n::Int = 2; version::String = "tp290")
   nls = Model()
   @variable(nls, x[i = 1:n], start = 1)
 
-  @NLexpression(nls, F, sum(i * x[i]^2 for i = 1:n))
+  @expression(nls, F, sum(i * x[i]^2 for i = 1:n))
 
   return MathOptNLSModel(nls, [F], name = version)
 end

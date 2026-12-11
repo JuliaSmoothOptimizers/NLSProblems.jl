@@ -19,7 +19,6 @@ jobs:
         run: |
           import Pkg
           Pkg.develop(path = pwd())
-          Pkg.add(name = "NLPModelsJuMP", rev = "main")
           Pkg.instantiate()
       - name: Build and deploy
         env:

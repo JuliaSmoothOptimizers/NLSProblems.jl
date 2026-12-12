@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Benchmark · NLSProblems.jl</title><meta name="title" content="Benchmark · NLSProblems.jl"/><meta property="og:title" content="Benchmark · NLSProblems.jl"/><meta property="twitter:title" content="Benchmark · NLSProblems.jl"/><meta name="description" content="Documentation for NLSProblems.jl."/><meta property="og:description" content="Documentation for NLSProblems.jl."/><meta property="twitter:description" content="Documentation for NLSProblems.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script><link href="../assets/style.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.png" alt="NLSProblems.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">NLSProblems.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../">Home</a></li><li><a class="tocitem" href="../tutorial/">Tutorial</a></li><li class="is-active"><a class="tocitem" href>Benchmark</a></li><li><a class="tocitem" href="../reference/">Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>Benchmark</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Benchmark</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaSmoothOptimizers/NLSProblems.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/JuliaSmoothOptimizers/NLSProblems.jl/blob/main/docs/src/benchmark.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Run-a-benchmark-with-NLSProblems.jl"><a class="docs-heading-anchor" href="#Run-a-benchmark-with-NLSProblems.jl">Run a benchmark with NLSProblems.jl</a><a id="Run-a-benchmark-with-NLSProblems.jl-1"></a><a class="docs-heading-anchor-permalink" href="#Run-a-benchmark-with-NLSProblems.jl" title="Permalink"></a></h1><p>In this more advanced tutorial, we use the problems from <code>NLSProblems</code> to run a benchmark for unconstrained problems. The tutorial will use:</p><ul><li><a href="https://github.com/JuliaSmoothOptimizers/CaNNOLeS.jl">CaNNOLeS</a>: This package provides a solver for equality-constrained nonlinear least squares.</li><li><a href="https://github.com/JuliaSmoothOptimizers/JSOSolvers.jl">JSOSolvers</a>: This package provides optimization solvers in pure Julia for unconstrained and bound-constrained optimization.</li><li><a href="https://github.com/JuliaSmoothOptimizers/NLPModelsJuMP.jl">NLPModelsJuMP</a>: This package convert JuMP model in <code>NLPModel</code> format.</li><li><a href="https://github.com/JuliaSmoothOptimizers/SolverBenchmark.jl">SolverBenchmark</a>: This package provides general tools for benchmarking solvers.</li></ul><pre><code class="language-julia hljs">using CaNNOLeS, JSOSolvers, NLPModels, NLPModelsJuMP, NLSProblems, SolverBenchmark</code></pre><p>We select the problems from <code>NLSProblems</code>.</p><pre><code class="language-julia hljs">problems = (eval(problem)() for problem ∈ filter(x -&gt; x != :NLSProblems, names(NLSProblems)))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Base.Generator{Vector{Symbol}, Main.var&quot;#3#4&quot;}(Main.var&quot;#3#4&quot;(), [:BNST2, :BNST3, :LVcon501, :LVcon502, :LVcon503, :LVcon504, :LVcon511, :LVcon512, :LVcon513, :LVcon514  …  :tp354, :tp355, :tp358, :tp370, :tp371, :tp372, :tp373, :tp379, :tp394, :tp395])</code></pre><p>We also define a dictionary of solvers that will be used for our benchmark. We consider here <code>JSOSolvers.lbfgs</code>, <code>JSOSolvers.trunk</code>, and <code>cannoles</code>.</p><pre><code class="language-julia hljs">solvers = Dict(
+  :lbfgs =&gt; model -&gt; lbfgs(model, mem=5, atol=1e-5, rtol=0.0),
+  :trunk =&gt; model -&gt; trunk(model, atol=1e-5, rtol=0.0),
+  :cannoles =&gt; model -&gt; cannoles(model, atol=1e-5, rtol=0.0),
+)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Dict{Symbol, Function} with 3 entries:
+  :trunk    =&gt; #12
+  :cannoles =&gt; #14
+  :lbfgs    =&gt; #10</code></pre><p>The function <code>SolverBenchmark.bmak_solvers</code> will run all the problems on the specified solvers and store the results in a <code>DataFrame</code>. At this stage, we discard the problems that have constraints or bounds using <code>!unconstrained(prob)</code>, and those that are too large or too small with <code>get_nvar(prob) &gt; 100 || get_nvar(prob) &lt; 5</code>.</p><pre><code class="language-julia hljs">stats = bmark_solvers(
+  solvers, problems,
+  skipif=prob -&gt; (!unconstrained(prob) || get_nvar(prob) &gt; 100 || get_nvar(prob) &lt; 5),
+)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Dict{Symbol, DataFrames.DataFrame} with 3 entries:
+  :trunk    =&gt; <span class="sgr1">40×40 DataFrame</span>…
+  :cannoles =&gt; <span class="sgr1">40×40 DataFrame</span>…
+  :lbfgs    =&gt; <span class="sgr1">40×40 DataFrame</span>…</code></pre><p>We can explore the results solver by solver in <code>stats[:lbfgs]</code> and <code>stats[:trunk]</code>, or get a profile wall using <code>SolverBenchmark.profile_solvers</code>.</p><pre><code class="language-julia hljs">cols = [:id, :name, :nvar, :objective, :dual_feas, :neval_obj, :neval_grad, :neval_hess, :iter, :elapsed_time, :status]
+header = Dict(
+  :nvar =&gt; &quot;n&quot;,
+  :objective =&gt; &quot;f(x)&quot;,
+  :dual_feas =&gt; &quot;‖∇f(x)‖&quot;,
+  :neval_obj =&gt; &quot;# f&quot;,
+  :neval_grad =&gt; &quot;# ∇f&quot;,
+  :neval_hess =&gt; &quot;# ∇²f&quot;,
+  :elapsed_time =&gt; &quot;t&quot;,
+)
+
+for solver ∈ keys(solvers)
+  pretty_stats(stats[solver][!, cols], hdr_override=header)
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">┌────────┬───────┬────────┬───────────┬───────────┬────────┬────────┬────────┬────────┬───────────┬───────────┐
+│<span class="sgr1">     id │  name │      n │      f(x) │   ‖∇f(x)‖ │    # f │   # ∇f │  # ∇²f │   iter │         t │    status │
+├────────┼───────┼────────┼───────────┼───────────┼────────┼────────┼────────┼────────┼───────────┼───────────┤
+│     15 │  NZF1 │     13 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     67 │ mgh17 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     68 │ mgh18 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     69 │ mgh19 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     70 │ mgh20 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     71 │ mgh21 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     72 │ mgh22 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     75 │ mgh25 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     76 │ mgh26 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     77 │ mgh27 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     78 │ mgh28 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     79 │ mgh29 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     80 │ mgh30 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     81 │ mgh31 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     82 │ mgh32 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     83 │ mgh33 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     84 │ mgh34 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    120 │ tp266 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    121 │ tp267 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    124 │ tp271 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    125 │ tp272 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    126 │ tp273 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    127 │ tp282 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    128 │ tp286 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    129 │ tp288 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    131 │ tp291 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    132 │ tp292 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    133 │ tp293 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    134 │ tp294 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    135 │ tp295 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    136 │ tp296 │     16 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    137 │ tp297 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    138 │ tp298 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    139 │ tp299 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    140 │ tp303 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    141 │ tp304 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    142 │ tp305 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    169 │ tp370 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    170 │ tp371 │      9 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    173 │ tp379 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+└────────┴───────┴────────┴───────────┴───────────┴────────┴────────┴────────┴────────┴───────────┴───────────┘
+┌────────┬───────┬────────┬───────────┬───────────┬────────┬────────┬────────┬────────┬───────────┬───────────┐
+│     id │  name │      n │      f(x) │   ‖∇f(x)‖ │    # f │   # ∇f │  # ∇²f │   iter │         t │    status │
+├────────┼───────┼────────┼───────────┼───────────┼────────┼────────┼────────┼────────┼───────────┼───────────┤
+│     15 │  NZF1 │     13 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     67 │ mgh17 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     68 │ mgh18 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     69 │ mgh19 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     70 │ mgh20 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     71 │ mgh21 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     72 │ mgh22 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     75 │ mgh25 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     76 │ mgh26 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     77 │ mgh27 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     78 │ mgh28 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     79 │ mgh29 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     80 │ mgh30 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     81 │ mgh31 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     82 │ mgh32 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     83 │ mgh33 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     84 │ mgh34 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    120 │ tp266 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    121 │ tp267 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    124 │ tp271 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    125 │ tp272 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    126 │ tp273 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    127 │ tp282 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    128 │ tp286 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    129 │ tp288 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    131 │ tp291 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    132 │ tp292 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    133 │ tp293 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    134 │ tp294 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    135 │ tp295 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    136 │ tp296 │     16 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    137 │ tp297 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    138 │ tp298 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    139 │ tp299 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    140 │ tp303 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    141 │ tp304 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    142 │ tp305 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    169 │ tp370 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    170 │ tp371 │      9 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    173 │ tp379 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+└────────┴───────┴────────┴───────────┴───────────┴────────┴────────┴────────┴────────┴───────────┴───────────┘
+┌────────┬───────┬────────┬───────────┬───────────┬────────┬────────┬────────┬────────┬───────────┬───────────┐
+│     id │  name │      n │      f(x) │   ‖∇f(x)‖ │    # f │   # ∇f │  # ∇²f │   iter │         t │    status │
+├────────┼───────┼────────┼───────────┼───────────┼────────┼────────┼────────┼────────┼───────────┼───────────┤
+│     15 │  NZF1 │     13 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     67 │ mgh17 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     68 │ mgh18 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     69 │ mgh19 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     70 │ mgh20 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     71 │ mgh21 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     72 │ mgh22 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     75 │ mgh25 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     76 │ mgh26 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     77 │ mgh27 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     78 │ mgh28 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     79 │ mgh29 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     80 │ mgh30 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     81 │ mgh31 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     82 │ mgh32 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     83 │ mgh33 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│     84 │ mgh34 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    120 │ tp266 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    121 │ tp267 │      5 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    124 │ tp271 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    125 │ tp272 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    126 │ tp273 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    127 │ tp282 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    128 │ tp286 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    129 │ tp288 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    131 │ tp291 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    132 │ tp292 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    133 │ tp293 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    134 │ tp294 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    135 │ tp295 │     10 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    136 │ tp296 │     16 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    137 │ tp297 │     30 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    138 │ tp298 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    139 │ tp299 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    140 │ tp303 │     20 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    141 │ tp304 │     50 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    142 │ tp305 │    100 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    169 │ tp370 │      6 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    170 │ tp371 │      9 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+│    173 │ tp379 │     11 │       Inf │       Inf │      0 │      0 │      0 │      0 │       Inf │ exception │
+└────────┴───────┴────────┴───────────┴───────────┴────────┴────────┴────────┴────────┴───────────┴───────────┘</span></code></pre><pre><code class="language-julia hljs">first_order(df) = df.status .== :first_order
+unbounded(df) = df.status .== :unbounded
+solved(df) = first_order(df) .| unbounded(df)
+costnames = [&quot;time&quot;, &quot;obj + grad + hess&quot;]
+costs = [
+  df -&gt; .!solved(df) .* Inf .+ df.elapsed_time,
+  df -&gt; .!solved(df) .* Inf .+ df.neval_obj .+ df.neval_grad .+ df.neval_hess,
+]
+
+using Plots
+gr()
+
+profile_solvers(stats, costs, costnames)</code></pre><img src="ef397c79.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../tutorial/">« Tutorial</a><a class="docs-footer-nextpage" href="../reference/">Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 12 December 2026 19:43">Saturday 12 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

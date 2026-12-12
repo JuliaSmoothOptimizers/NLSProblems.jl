@@ -16,8 +16,8 @@ function mgh13(args...)
   set_start_value.(x, [3.0; -1.0; 0.0; 1.0])
   @expression(model, F1, x[1] + 10x[2])
   @expression(model, F2, sqrt(5) * (x[3] - x[4]))
-  @NLexpression(model, F3, (x[2] - 2x[3])^2)
-  @NLexpression(model, F4, sqrt(2) * (x[1] - x[4])^2)
+  @expression(model, F3, (x[2] - 2x[3])^2)
+  @expression(model, F4, sqrt(2) * (x[1] - x[4])^2)
 
   return MathOptNLSModel(model, [F1; F2; F3; F4], name = "mgh13")
 end

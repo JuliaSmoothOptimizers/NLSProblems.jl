@@ -20,7 +20,7 @@ function mgh16(args...; m::Int = 20)
   model = Model()
   @variable(model, x[1:4])
   set_start_value.(x, [25.0; 5.0; -5.0; -1.0])
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:m],
     (x[1] + t[i] * x[2] - exp(t[i]))^2 + (x[3] + x[4] * sin(t[i]) - cos(t[i]))^2

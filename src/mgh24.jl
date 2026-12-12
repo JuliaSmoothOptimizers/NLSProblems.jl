@@ -19,9 +19,9 @@ function mgh24(n::Int = 4)
   model = Model()
   @variable(model, x[1:n], start = 0.5)
   @expression(model, F1, x[1] - 0.2)
-  @NLexpression(model, F2[i = 1:(n - 1)], sqrt(1e-5) * (exp(x[i + 1] / 10) + exp(x[i] / 10) - y[i]))
-  @NLexpression(model, F3[i = 1:(n - 1)], sqrt(1e-5) * (exp(x[i + 1] / 10) - exp(-1 / 10)))
-  @NLexpression(model, F4, sum((n - j + 1) * x[j]^2 for j = 1:n) - 1)
+  @expression(model, F2[i = 1:(n - 1)], sqrt(1e-5) * (exp(x[i + 1] / 10) + exp(x[i] / 10) - y[i]))
+  @expression(model, F3[i = 1:(n - 1)], sqrt(1e-5) * (exp(x[i + 1] / 10) - exp(-1 / 10)))
+  @expression(model, F4, sum((n - j + 1) * x[j]^2 for j = 1:n) - 1)
 
   return MathOptNLSModel(model, [F1; F2; F3; F4], name = "mgh24")
 end

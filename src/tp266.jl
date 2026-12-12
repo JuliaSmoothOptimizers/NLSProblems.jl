@@ -51,7 +51,7 @@ function tp266(args...)
   ]
 
   # F = A + cx + ½(xᵀBx)D
-  @NLexpression(
+  @expression(
     nls,
     F[k = 1:10],
     A[k] +

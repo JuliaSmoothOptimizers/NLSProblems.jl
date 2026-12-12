@@ -32,7 +32,7 @@ function mgh08(args...)
   w = min.(1:15, v)
   model = Model()
   @variable(model, x[1:3], start = 1.0)
-  @NLexpression(model, F[i = 1:15], y[i] - (x[1] + i / (v[i] * x[2] + w[i] * x[3])))
+  @expression(model, F[i = 1:15], y[i] - (x[1] + i / (v[i] * x[2] + w[i] * x[3])))
 
   return MathOptNLSModel(model, F, name = "mgh08")
 end

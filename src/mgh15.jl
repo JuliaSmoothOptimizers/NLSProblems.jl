@@ -40,7 +40,7 @@ function mgh15(args...)
   model = Model()
   @variable(model, x[1:4])
   set_start_value.(x, [0.25; 0.39; 0.415; 0.39])
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:11],
     y[i] - x[1] * (u[i]^2 + u[i] * x[2]) / (u[i]^2 + u[i] * x[3] + x[4])

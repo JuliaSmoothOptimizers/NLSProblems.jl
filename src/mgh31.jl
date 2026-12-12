@@ -13,7 +13,7 @@ export mgh31
 function mgh31(n::Int = 10)
   model = Model()
   @variable(model, x[1:n], start = -1)
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:n],
     x[i] * (2 + 5 * x[i]^2) + 1 -

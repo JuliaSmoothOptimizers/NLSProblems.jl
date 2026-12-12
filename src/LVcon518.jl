@@ -27,19 +27,19 @@ function LVcon518(n::Int = 21)
   N = div(n - 1, 4)
   model = Model()
   @variable(model, x[i = 1:n], start = 2)
-  @NLexpression(model, F1[i = 1:N], (x[4i - 3] - x[4i - 2])^2)
-  @NLexpression(model, F2[i = 1:N], x[4i - 2] + x[4i - 1] - 2)
+  @expression(model, F1[i = 1:N], (x[4i - 3] - x[4i - 2])^2)
+  @expression(model, F2[i = 1:N], x[4i - 2] + x[4i - 1] - 2)
   @expression(model, F3[i = 1:N], x[4i] - 1)
   @expression(model, F4[i = 1:N], x[4i + 1] - 1)
 
   for k = 1:(3N)
     ℓ = 4 * div(k - 1, 3)
     if k % 3 == 1
-      @NLconstraint(model, x[ℓ + 1]^2 + 3 * x[ℓ + 2] == 0)
+      @constraint(model, x[ℓ + 1]^2 + 3 * x[ℓ + 2] == 0)
     elseif k % 3 == 2
-      @NLconstraint(model, x[ℓ + 3]^2 + x[ℓ + 4] - 2 * x[ℓ + 5] == 0)
+      @constraint(model, x[ℓ + 3]^2 + x[ℓ + 4] - 2 * x[ℓ + 5] == 0)
     else
-      @NLconstraint(model, x[ℓ + 2]^2 - x[ℓ + 5] == 0)
+      @constraint(model, x[ℓ + 2]^2 - x[ℓ + 5] == 0)
     end
   end
 

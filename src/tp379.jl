@@ -85,7 +85,7 @@ function tp379(args...)
     0.098
     0.054
   ]
-  @NLexpression(
+  @expression(
     nls,
     F[i = 1:65],
     y[i] - x[1] * exp(-x[5] * t[i]) - x[2] * exp(-x[6] * (t[i] - x[9])^2) -

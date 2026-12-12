@@ -18,7 +18,7 @@ function tp242(args...)
   @variable(nls, 0 ≤ x[i = 1:3] ≤ 10, start = x0[i])
 
   t = [0.1 * i for i = 1:10]
-  @NLexpression(
+  @expression(
     nls,
     F[i = 1:10],
     exp(-x[1] * t[i]) - exp(-x[2] * t[i]) - x[3] * (exp(-t[i]) - exp(-10 * t[i]))

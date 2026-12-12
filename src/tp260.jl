@@ -17,9 +17,9 @@ function tp260(args...)
   x0 = [-3; -1; -3; -1]
   @variable(nls, x[i = 1:4], start = x0[i])
 
-  @NLexpression(nls, F1, 10 * (x[2] - x[1]^2))
+  @expression(nls, F1, 10 * (x[2] - x[1]^2))
   @expression(nls, F2, 1 - x[1])
-  @NLexpression(nls, F3, sqrt(90) * (x[4] - x[3]^2))
+  @expression(nls, F3, sqrt(90) * (x[4] - x[3]^2))
   @expression(nls, F4, 1 - x[3])
   @expression(nls, F5, sqrt(9.9) * (x[2] + x[4] - 2))
   @expression(nls, F6, sqrt(0.2) * (x[2] - 1))

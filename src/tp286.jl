@@ -17,7 +17,7 @@ function tp286(args...)
   x0 = [-1.2 * ones(10); ones(10)]
   @variable(nls, x[i = 1:20], start = x0[i])
 
-  @NLexpression(nls, FA[i = 1:10], 10 * (x[i]^2 - x[i + 10]))
+  @expression(nls, FA[i = 1:10], 10 * (x[i]^2 - x[i + 10]))
   @expression(nls, FB[i = 1:10], x[i] - 1)
 
   return MathOptNLSModel(nls, [FA; FB], name = "tp286")

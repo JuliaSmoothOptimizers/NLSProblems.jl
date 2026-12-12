@@ -19,8 +19,8 @@ function tp354(args...)
 
   @expression(nls, F1, x[1] + 10 * x[2])
   @expression(nls, F2, sqrt(5) * (x[3] - x[4]))
-  @NLexpression(nls, F3, (x[2] - 2 * x[3])^2)
-  @NLexpression(nls, F4, sqrt(10) * (x[1] - x[4])^2)
+  @expression(nls, F3, (x[2] - 2 * x[3])^2)
+  @expression(nls, F4, sqrt(10) * (x[1] - x[4])^2)
 
   @constraint(nls, x[1] + x[2] + x[3] + x[4] - 1 ≥ 0)
 

@@ -82,7 +82,7 @@ function mgh19(args...)
   model = Model()
   @variable(model, x[1:11])
   set_start_value.(x, [1.3; 0.65; 0.65; 0.7; 0.6; 3.0; 5.0; 7.0; 2.0; 4.5; 5.5])
-  @NLexpression(
+  @expression(
     model,
     F[i = 1:65],
     y[i] - x[1] * exp(-t[i] * x[5]) +

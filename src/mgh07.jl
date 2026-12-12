@@ -16,10 +16,10 @@ function mgh07(args...)
   @variable(nls, x[i = 1:3], start = x0[i])
 
   θ_aux(t) = (t > 0 ? 0.0 : 0.5)
-  JuMP.register(nls, :θ_aux, 1, θ_aux, autodiff = true)
+  @operator(nls, op_θ_aux, 1, θ_aux)
 
-  @NLexpression(nls, F1, 10 * (x[3] - 10 * (atan(x[2] / x[1]) / (2 * π) + θ_aux(x[1]))))
-  @NLexpression(nls, F2, 10 * (sqrt(x[1]^2 + x[2]^2) - 1.0))
+  @expression(nls, F1, 10 * (x[3] - 10 * (atan(x[2] / x[1]) / (2 * π) + op_θ_aux(x[1]))))
+  @expression(nls, F2, 10 * (sqrt(x[1]^2 + x[2]^2) - 1.0))
   @expression(nls, F3, x[3])
 
   return MathOptNLSModel(nls, [F1, F2, F3], name = "mgh07")

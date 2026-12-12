@@ -30,14 +30,14 @@ function LVcon511(n::Int = 20)
   @variable(model, x[i = 1:n], start = x0s[(i - 1) % 3 + 1])
   @expression(model, F1[i = 1:N], x[3i - 2] - x[3i - 1])
   @expression(model, F2[i = 1:N], x[3i] - 1)
-  @NLexpression(model, F3[i = 1:N], (x[3i + 1] - 1)^2)
-  @NLexpression(model, F4[i = 1:N], (x[3i + 2] - 1)^3)
+  @expression(model, F3[i = 1:N], (x[3i + 1] - 1)^2)
+  @expression(model, F4[i = 1:N], (x[3i + 2] - 1)^3)
   for k = 1:(2N)
     ℓ = 3 * div(k - 1, 2)
     if k % 2 == 1
-      @NLconstraint(model, x[ℓ + 1]^2 * x[ℓ + 4] + sin(x[ℓ + 4] - x[ℓ + 5]) == 1)
+      @constraint(model, x[ℓ + 1]^2 * x[ℓ + 4] + sin(x[ℓ + 4] - x[ℓ + 5]) == 1)
     else
-      @NLconstraint(model, x[ℓ + 2] + x[ℓ + 3]^4 * x[ℓ + 4]^2 == 2)
+      @constraint(model, x[ℓ + 2] + x[ℓ + 3]^4 * x[ℓ + 4]^2 == 2)
     end
   end
 

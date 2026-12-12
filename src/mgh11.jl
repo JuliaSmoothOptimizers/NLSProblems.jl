@@ -21,7 +21,7 @@ function mgh11(args...; m::Int = 100)
   model = Model()
   @variable(model, x[1:3])
   set_start_value.(x, [5.00; 2.50; 0.15])
-  @NLexpression(model, F[i = 1:m], exp(-abs(y[i] * m * i * x[2])^x[3] / x[1]) - t[i])
+  @expression(model, F[i = 1:m], exp(-abs(y[i] * m * i * x[2])^x[3] / x[1]) - t[i])
 
   return MathOptNLSModel(model, F, name = "mgh11")
 end

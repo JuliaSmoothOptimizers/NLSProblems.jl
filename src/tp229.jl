@@ -17,7 +17,7 @@ function tp229(args...)
   x0 = [-1.2; 1]
   @variable(nls, -2 ≤ x[i = 1:2] ≤ 2, start = x0[i])
 
-  @NLexpression(nls, F1, 10 * (x[2] - x[1]^2))
+  @expression(nls, F1, 10 * (x[2] - x[1]^2))
   @expression(nls, F2, 1 - x[1])
 
   return MathOptNLSModel(nls, [F1; F2], name = "tp229")
